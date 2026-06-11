@@ -1,0 +1,16 @@
+name: update lock file
+
+on:
+  repository_dispatch:
+    types: [update-lock-file]
+  schedule:
+    # Runs at 10am UTC (6am ET, 3am PT) every Tuesday
+    - cron: "0 10 * * 2"
+
+jobs:
+  call-reusable-workflow:
+    uses: lever/lever-github-actions/.github/workflows/update-lock-file.yml@main
+    with:
+      package_name: ${{ github.event.client_payload.package_name }}
+      node-version: "24"
+    secrets: inherit

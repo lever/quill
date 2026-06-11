@@ -1,0 +1,33 @@
+name: development
+
+on:
+  workflow_dispatch:
+    inputs:
+      debug-jobs:
+        description: "Comma-separated list of jobs to debug (no spaces), e.g. 'compile,lint' or 'all' to debug all jobs"
+        type: string
+        required: false
+        default: ''
+
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+    branches:
+      - master
+
+jobs:
+  development:
+    uses: lever/lever-github-actions/.github/workflows/development-lib.yml@main
+    with:
+      node-version: "24"
+      install-command: install
+      skip-jobs: compile,lint
+      debug-jobs: ${{ inputs.debug-jobs }}
+    secrets:
+      npm-token: ${{ secrets.NPM_TOKEN }}
+      employ-npm-token: ${{ secrets.JFROG_EMPLOYINC_NPM_REPO_TOKEN }}
+      github-token: ${{ secrets.GIT_TOKEN }}
+      slack-bot-token: ${{ secrets.SLACK_BOT_TOKEN }}
+      codecov-token: ${{ secrets.CODECOV_TOKEN }}

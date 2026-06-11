@@ -60,7 +60,7 @@
     "lodash": ".build/lodash.js"
   },
   "engines": {
-    "node": ">=0.10"
+    "node": ">=18.0.0"
   },
   "license": "BSD-3-Clause",
   "repository": {
